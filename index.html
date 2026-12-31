@@ -97,7 +97,7 @@ const answer=(k,q)=>{const L=S.lang,a=S.a[k+q.n];if(!a)return '';const d=documen
 const collect=()=>{const L=S.lang,o=[];for(const k in NM){const P=[];for(const q of [...D[k]].sort((a,b)=>a.n-b.n)){const x=answer(k,q);if(x)P.push(q.n+'. '+q[L][0]+'\n  '+x.replace(/\n/g,'\n  '))}if(P.length)o.push(T[L][k]+'\n'+P.join('\n'))}
  return o.length?(S.who?S.who+'\n\n':'')+o.join('\n\n'):''};
 // web address of the Google Script. Not secret: it can only add answers, never read them
-const SEND='';
+const SEND='https://script.google.com/macros/s/AKfycbzGJuiRvhpWeFg-yrE1GMjqaeknJXdNF79LAvdfjCnk_y6a4jmJiS4wNhbsxFNIM5DaXg/exec';
 const pack=()=>{const o=[];for(const k in NM)for(const q of D[k]){const key=k+q.n,x=answer(k,q);if(x!==(S.sent?.[key]||''))o.push({key,instrument:T.en[k],no:String(q.n),question:q.en[0],answer:x})}return o};
 $('go').onclick=async()=>{const t=T[S.lang],say=x=>$('ok').textContent=x;if(!collect()&&!Object.keys(S.sent||{}).length)return say(t.none);if(!S.who.trim()){say(t.noname);$('who').focus();return}if(!SEND)return say(t.notyet);
  const P=pack();if(!P.length)return say(t.same);if(!S.id)S.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);save();$('go').disabled=true;say(t.sending);
