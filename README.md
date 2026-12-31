@@ -1,1 +1,7 @@
-# questions-for-musicians
+# Questions for musicians
+
+A web page with short listening examples and questions about harmonium, tabla, violin, singing and raga, in English and Marathi.
+
+`index.html` is the page. The examples are in `a`. The music was made by computer.
+
+Sounds: tabla by Subodh Deolekar, [Tabla strokes dataset](https://doi.org/10.5281/zenodo.4327350), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed, and mmiron (CC0). Harmonium by donyaquick (CC0). Tanpura by sankalp (CC0). Violin from VSCO 2 Community Edition (CC0) and Google DDSP. One kayda after Rohit M. A., Amitrajit Bhattacharjee and Preeti Rao, [4-way tabla set](https://zenodo.org/records/24908253), CC BY 4.0, changed.
