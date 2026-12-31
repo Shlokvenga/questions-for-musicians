@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Questions for musicians</title>
 <meta name="robots" content="noindex"><meta name="description" content="Listen to short examples and answer, in English or Marathi: harmonium, tabla, violin, singing, raga.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#64162f">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d12);--ink:light-dark(#22131a,#f6ecee);--mut:light-dark(#6b5660,#c2a9b1);--rose:light-dark(#64162f,#4a1024);--acc:light-dark(#9c1f45,#ff9db6);--gold:#ffc247;--soft:light-dark(#fbeff2,#2b161d);--line:light-dark(#e6d3d9,#4a2b36);--sam:light-dark(#ffe9b8,#5a4210)}
@@ -46,7 +46,20 @@ footer{padding-block:48px 12px;font-size:10px;line-height:1.4;color:var(--mut)}f
 #bar{position:fixed;inset:auto 0 0;background:var(--rose);color:#fff;border-top:3px solid var(--gold);padding:8px max(16px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));z-index:5}
 #bar div{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px}#bar button{background:var(--gold);color:#22131a;border:0;border-radius:99px;min-height:44px;min-width:96px;font-weight:800}
 #bar input{flex:1;accent-color:var(--gold);height:44px}#bar span{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}#nm{max-width:34%;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:600px){#nm{display:none}.op{margin-right:14px}}
+@media(max-width:600px){
+html{scroll-padding-top:76px}body{padding-bottom:130px}.in{padding-inline:16px}
+.top{padding-top:10px}h1{font-size:30px;margin:8px 0 6px}header p{font-size:16px;line-height:1.45;margin-bottom:6px}.keys{height:44px;margin-top:12px}
+nav{position:sticky;top:0;z-index:4;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;background:var(--bg);margin-inline:-16px;padding:8px 16px;gap:6px;border-bottom:1px solid var(--line)}nav::-webkit-scrollbar{display:none}
+nav button{flex:none;padding:4px 13px;font-size:16px}nav small{margin-left:5px}nav #n-send{position:sticky;right:-8px;margin-left:auto;background:var(--gold);color:#22131a;font-weight:800;box-shadow:0 0 0 8px var(--bg)}
+h2.g{font-size:21px;margin-top:20px}.q{padding:18px 0}.q h3.h{font-size:21px}.s,.sn{border-top:1px dashed var(--line);padding-top:14px;margin:16px 0}
+p.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.lab{flex:0 0 100%}.lab .row{width:auto}
+.op{margin:0;min-height:48px;padding:6px 15px 6px 11px;border:1.5px solid var(--line);border-radius:12px;line-height:1.25;-webkit-tap-highlight-color:transparent}.op:has(:checked){background:var(--sam);border-color:var(--gold)}
+.pl{min-height:48px;margin:4px 6px 4px 0}.mv{display:block;margin-top:4px}
+table,table.w{min-width:0}table.w{table-layout:auto}table.w td{font-size:17px;padding-inline:0}table.w .j{letter-spacing:-.03em;word-spacing:-.08em;font-size:.88em}td{font-size:19px;padding-block:6px 4px}td.w{font-size:14px;overflow-wrap:anywhere}.sc{overflow:visible}tr.br td{padding-top:14px}
+.send .two button{flex:1 1 auto}.send input{max-width:none}
+#bar{padding-top:6px}#bar div{flex-wrap:wrap;gap:0 12px}#nm{order:-1;flex:0 0 100%;max-width:none;line-height:1.5}
+}
+@media(max-height:480px){.keys{height:40px;margin-top:12px}h1{font-size:30px;margin-top:0}}
 </style></head><body>
 <header><div class="in"><div class="top" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">English</button><button id="b-mr" lang="mr" aria-pressed="false">मराठी</button></div>
 <h1 data-t="title">Questions for musicians</h1><p data-t="i1"></p><p data-t="i2"></p></div>
@@ -70,18 +83,31 @@ const au=new Audio();au.preload='none';let cur='';
 const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 const mark=()=>{document.querySelectorAll('.pl').forEach(b=>{const o=b.dataset.a===cur;b.classList.toggle('on',o);b.classList.toggle('go',o&&!au.paused);b.setAttribute('aria-pressed',o&&!au.paused)});$('pp').textContent=au.paused?T[S.lang].play:T[S.lang].stop};
 const toggle=()=>{if(au.paused)au.play().catch(()=>{});else au.pause()};
+// on a phone: one avartan in two rows, play buttons out of the sentence, ticks as buttons under their label
+const phone=matchMedia('(max-width:600px)');
+const fold=T=>{const R=[...T.rows],n=R[0].cells.length,h=Math.floor(n/2),w=n-h;if(n<12)return;const sg=T.classList.contains('sg'),G=[];
+ if(sg)for(let i=1;i<R.length;i+=2)G.push([R[0],R[i],R[i+1]]);else G.push(R);
+ const B=document.createElement('tbody');G.forEach(g=>[[0,h],[h,n]].forEach(([a,b])=>{const C=g.map(x=>x?[...x.cells].slice(a,b):[]);if(sg&&!C.slice(1).flat().some(x=>x.textContent.trim()))return;
+  g.forEach((x,i)=>{if(!x)return;const t=B.insertRow();if(i===0&&B.rows.length>1)t.className='br';C[i].forEach(c=>t.append(c.cloneNode(true)));while(t.cells.length<w)t.insertCell()})}));T.replaceChildren(B)};
+const tidy=e=>{e.querySelectorAll('table').forEach(fold);
+ e.querySelectorAll('span.g').forEach(s=>{const P=[...s.querySelectorAll('.pl')];if(!P.length)return;const box=document.createElement('span');box.className='mv';
+  P.forEach(b=>{const t=b.previousSibling;if(P.length>1&&t&&t.nodeType===3){const m=t.data.match(/^(.*?[,(;:]|)([^,(;:]*)$/s),l=m[2].trim();if(l){b.prepend(l+' ');t.data=m[1]}}box.append(b)});
+  s.normalize();const x=s.textContent.replace(/(\s*,)+\s*\)/g,')').replace(/\(\s*,\s*/g,'(').replace(/,(\s*,)+/g,',').replace(/\(\s*\)/g,'').replace(/\s+\)/g,')').trim();s.textContent=x;s.after(box)});
+ e.querySelectorAll('p').forEach(p=>{if(!p.querySelector(':scope>.op'))return;p.classList.add('opts');let l=null;[...p.childNodes].forEach(c=>{if(c.nodeName==='LABEL'){l=null;return}if(!l){if(c.nodeType===3&&!c.data.trim()){c.remove();return}l=document.createElement('span');l.className='lab';c.before(l)}if(c.nodeType===3&&!l.firstChild)c.data=c.data.trimStart();l.append(c)})})};
+const sendTab=()=>{const n=$('n-send');if(n)n.hidden=!Object.values(S.a).some(a=>Object.values(a.t||{}).some(x=>x.trim())||Object.values(a.c||{}).some(Boolean))};
 const draw=()=>{const L=S.lang,t=T[L];document.documentElement.lang=L;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);['en','mr'].forEach(x=>$('b-'+x).setAttribute('aria-pressed',x===L));
- $('nav').innerHTML=Object.keys(NM).map(k=>`<button data-k="${k}" id="n-${k}" aria-pressed="${k===sec}">${t[k]}<small>${D[k].length}</small></button>`).join('');
+ $('nav').innerHTML=Object.keys(NM).map(k=>`<button data-k="${k}" id="n-${k}" aria-pressed="${k===sec}">${t[k]}<small>${D[k].length}</small></button>`).join('')+(phone.matches?`<button id="n-send" hidden>${t.go}</button>`:'');sendTab();{const n=$('nav'),b=$('n-'+sec);n.scrollLeft=b.offsetLeft-n.clientWidth/2+b.offsetWidth/2}
  const one=q=>`<section class="q" data-q="${sec}${q.n}"><h3 class="h"><i>${q.n}</i>${q[L][0]}</h3>${q[L][1]}<p class="aim"><b>${t.aim}</b> ${q[L][2]}</p></section>`;
  const A=D[sec].filter(q=>q.f),B=D[sec].filter(q=>!q.f);
  $('list').innerHTML=(A.length?`<h2 class="g">${t.first}</h2>`+A.map(one).join('')+`<h2 class="g">${t.rest}</h2>`:'')+B.map(one).join('');
  document.querySelectorAll('.q').forEach(e=>{const a=S.a[e.dataset.q]||{};e.querySelectorAll('input').forEach((c,i)=>{c.id=e.dataset.q+'c'+i;c.checked=!!(a.c&&a.c[i])});e.querySelectorAll('textarea').forEach((x,i)=>{x.id=e.dataset.q+'t'+i;x.placeholder=t.ph;x.setAttribute('aria-label',t.ph);x.value=a.t&&a.t[i]||''})});
- $('who').value=S.who;mark()};
-$('list').addEventListener('input',e=>{const q=e.target.closest('.q');if(!q)return;const a=S.a[q.dataset.q]=S.a[q.dataset.q]||{},c=e.target.type==='checkbox',l=[...q.querySelectorAll(c?'input':'textarea')],k=c?'c':'t';a[k]=a[k]||{};a[k][l.indexOf(e.target)]=c?e.target.checked:e.target.value;save()});
+ if(phone.matches)document.querySelectorAll('.q').forEach(tidy);$('who').value=S.who;mark()};
+phone.addEventListener('change',()=>draw());
+$('list').addEventListener('input',e=>{const q=e.target.closest('.q');if(!q)return;const a=S.a[q.dataset.q]=S.a[q.dataset.q]||{},c=e.target.type==='checkbox',l=[...q.querySelectorAll(c?'input':'textarea')],k=c?'c':'t';a[k]=a[k]||{};a[k][l.indexOf(e.target)]=c?e.target.checked:e.target.value;save();sendTab()});
 $('who').addEventListener('input',e=>{S.who=e.target.value;save()});
 document.addEventListener('click',e=>{const b=e.target.closest('.pl');if(b){if(cur===b.dataset.a)toggle();else{cur=b.dataset.a;au.src='a/'+cur+'.mp3';$('nm').textContent=b.closest('.q').querySelector('.h').textContent.replace(/^\d+/,'$& ')+', '+b.textContent;$('bar').hidden=false;au.play().catch(()=>{})}}
- const n=e.target.closest('#nav button');if(n){au.pause();sec=n.dataset.k;if(NM[sec])location.hash=NM[sec];draw()}});
+ const n=e.target.closest('#nav button');if(n&&n.id==='n-send')$('send').scrollIntoView();else if(n){au.pause();sec=n.dataset.k;const y=document.querySelector('main').offsetTop,far=scrollY>y;if(NM[sec])history.replaceState(null,'','#'+NM[sec]);draw();if(far)scrollTo(0,y)}});
 ['en','mr'].forEach(x=>$('b-'+x).onclick=()=>{S.lang=x;save();draw()});
 addEventListener('hashchange',()=>{const k=byHash();if(k&&k!==sec){sec=k;draw()}});
 $('pp').onclick=toggle;$('sk').oninput=e=>{if(isFinite(au.duration))au.currentTime=au.duration*e.target.value/1000};
