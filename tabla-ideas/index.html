@@ -9,7 +9,7 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big,button{font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif}
-h1{font-size:clamp(36px,7vw,52px);line-height:1.02;margin:0 0 10px;font-weight:800}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px;font-weight:800}
 h2{font-size:clamp(28px,5vw,38px);line-height:1.08;margin:0 0 6px;font-weight:800}
 p{margin:0 0 12px;max-width:62ch}
 section,header,footer{padding:clamp(28px,5vw,56px) max(16px,calc((100vw - 1040px)/2),5vw)}
@@ -45,11 +45,31 @@ label{font-weight:700}a{color:inherit}
 .story{font:700 clamp(21px,4vw,29px)/1.28 "Baloo 2",system-ui,sans-serif;min-height:5.2em;margin:0}
 @media(prefers-reduced-motion:reduce){.hit{animation:none}html{scroll-behavior:auto}}
 footer{font-size:11px;line-height:1.45;color:#5a5347;padding-block:20px}footer p{max-width:130ch;margin:0 0 6px}footer a{color:inherit}
-.hm{float:left;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:15px;text-decoration:none}.hm:hover{background:var(--ink);color:var(--paper)}.hm:focus-visible{outline:4px solid var(--red);outline-offset:2px}
-html[lang=mr] :is(h1,h2){line-height:1.25}.lang{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.lang button{font:700 15px Mukta,"Noto Sans Devanagari",system-ui,sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}.lang button[aria-pressed=true]{background:#1d1412;color:#fff;border-color:#1d1412}
+html[lang=mr] :is(h1,h2){line-height:1.25}
 [hidden]{display:none!important}.b.fix{display:grid;place-items:center;font:800 clamp(12px,3.1vw,16px)/1.15 "Baloo 2",sans-serif}@media(max-width:600px){#singer-map text{font-size:44px;transform:translateY(8px)}.vote button{padding:6px 12px;font-size:14px}}
+.top{position:fixed;inset:0 0 auto;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;height:44px;padding:0 max(16px,calc((100vw - 1040px)/2));background:#ffffffd9;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid #00000018;font:400 17px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Mukta,"Noto Sans Devanagari",sans-serif}
+.top .hm,.top .lang button{font:inherit;color:#b3201f;background:none;border:0;padding:0;min-height:44px;min-width:0;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}.top .lang{display:flex;justify-content:flex-end;margin:0}.top .lang [aria-pressed=true]{display:none}.top .hm:hover,.top .lang button:hover{text-decoration:underline}.top :focus-visible{outline:3px solid #b3201f;outline-offset:2px;border-radius:4px}.top .ttl{font-weight:600;white-space:nowrap}
+h1{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Mukta,"Noto Sans Devanagari",sans-serif!important;font-weight:700!important;letter-spacing:-.02em}html[lang=mr] h1{letter-spacing:0}
+h2,.now,.story{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Mukta,"Noto Sans Devanagari",sans-serif;font-weight:700;letter-spacing:-.01em}html[lang=mr] :is(h2,.now,.story){letter-spacing:0}.now{font-size:clamp(20px,3vw,26px)}h2{font-size:clamp(25px,3.6vw,34px)}[data-drums] svg{width:min(100%,230px);height:auto}#hands [data-drums] svg{width:min(100%,270px)}#round-map{width:min(100%,270px);height:auto;margin:0 auto}#singer-map{width:min(100%,620px);height:auto}header{padding-top:68px}section{scroll-margin-top:48px}
+/* on a phone: one demo, one screen */
+#ft{display:none}
+.ph body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
+.ph .top{position:static;flex:none;margin:0;padding:0 14px}.ph .top :is(.hm,.lang button){font-size:16px}
+.ph body>*{display:none}.ph body>.top{display:grid}.ph body>.cur{display:flex;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding:14px 16px 8px;border:0;background:var(--paper)}
+.ph .two{display:flex;flex-direction:column;gap:6px;align-items:stretch}.ph section>.two{flex:none}.ph .two>div{display:flex;flex-wrap:wrap;gap:0 8px;align-items:center}.ph .two>div>:is(h2,p,.grid,[data-drums],svg,.now){flex:0 0 100%}
+.ph h1{font-size:28px}.ph h2{font-size:20px;margin:0 0 4px}.ph p{font-size:15px;line-height:1.38;margin:0 0 8px}.ph header p{font-size:17px;line-height:1.5;margin:0 0 12px}.ph .now{font-size:18px;min-height:1.2em;margin:0 0 6px}.ph html .story{font-size:18px}
+.ph button{min-height:42px;padding:4px 14px;font-size:15px;border-width:1.5px}.ph button.play{font-size:17px;min-width:110px}.ph .row{margin:4px 0 6px;gap:8px}
+.ph [data-drums] svg{width:auto;height:min(10vh,74px);margin:0}.ph #hands [data-drums] svg{width:auto;height:min(17vh,120px);margin:6px auto}.ph #round-map{width:auto;height:min(25vh,180px)}.ph #round-map,.ph #hands [data-drums] svg{max-width:100%}.ph #hands-pick button{padding:4px 9px;font-size:13.5px}.ph #hands-pick{gap:6px}.ph #singer-map{margin:10px 0}
+.ph .grid,.ph .vib{gap:4px}.ph .vib{grid-template-columns:30px repeat(4,minmax(0,1fr))}.ph .mark{width:26px;height:26px;font-size:15px}.ph .mark.o{border-width:2px}.ph .cell{min-height:38px;padding:1px;border-width:1px;border-radius:8px;font-size:15px;line-height:1.15}.ph .cell small{font-size:11px;line-height:1.15}
+.ph .vote{margin-top:auto;padding-top:8px}.ph .vote .row{display:grid;grid-template-columns:1.25fr 1.15fr .8fr;gap:6px;margin:0!important}.ph .vote button{border-radius:12px;min-height:50px;padding:4px 6px;font-size:13.5px;font-weight:600;line-height:1.2;border-width:1px;font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+.ph .b{padding:2px;min-height:44px;font-size:12.5px;border-radius:9px}.ph .blocks{gap:4px;margin:4px 0 8px}.ph #blocks>p:last-of-type{display:none}.ph #blocks>p:not(.now){font-size:14px;margin-bottom:5px}.ph #ft{order:9}.ph #blocks .row button:not(.b){padding:4px 11px;min-width:0}.ph #blocks .row button.play{min-width:84px}.ph #blocks .row{gap:6px}.ph .pick .b{padding:3px 9px;font-size:14px;min-height:40px}
+.ph .story{font-size:17px;line-height:1.3;min-height:5.2em}
+.ph #answers{background:var(--paper)}.ph .vote button:not([aria-pressed=true]){border-color:var(--line)}.ph #answers label{font-size:15px}.ph #answers :is(input,select,textarea){font-size:16px;padding:7px 10px;margin:2px 0 8px;border-width:1px}.ph #answers textarea{height:56px;resize:none}.ph #answers #out{height:80px;flex:none}
+.ph footer.cur{font-size:13px;line-height:1.5}.ph footer p{font-size:13px;line-height:1.45}
+.ph #ft{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;flex:none;border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:15px}.ph #ft button{min-height:46px;min-width:74px;border:1px solid var(--line)}.ph #ft #nx{background:var(--red);color:#fff;border-color:var(--red)}.ph #ft button:disabled{visibility:hidden}
+@media(max-width:600px) and (max-height:600px){.ph #bols [data-drums],.ph #blocks>p:not(.now){display:none}.ph #round-map{height:24vh}.ph .vote button{min-height:42px;font-size:12.5px}.ph p{font-size:14px;line-height:1.3}.ph .cell{min-height:34px}}
 </style></head><body>
-<header><a class="hm" href="../home/">‹ Home</a><div class="lang" role="group" aria-label="Language"><button id="l-en">English</button><button id="l-mr" lang="mr">मराठी</button></div><h1>Six ideas for tabla</h1><p>Each takes less than a minute. Listen or try, then tick what you think. Nobody is tested here, and “not for me” is a useful answer.</p><p><b>These are features of an app still being made.</b> This demo is only for a few selected tabla players, to hear what they think.</p></header>
+<header><div class="top"><a class="hm" href="../home/">‹ Home</a><span class="ttl">Six ideas</span><div class="lang" role="group" aria-label="Language"><button id="l-en">English</button><button id="l-mr" lang="mr">मराठी</button></div></div><h1>Six ideas for tabla</h1><p>Each takes less than a minute. Listen or try, then tick what you think. Nobody is tested here, and “not for me” is a useful answer.</p><p><b>These are features of an app still being made.</b> This demo is only for a few selected tabla players, to hear what they think.</p></header>
 
 <section id="bols"><div class="two"><div><h2>Bols that move with the sound</h2><p>Read the kayda while you hear it. Every row is four beats, and the open circle marks khali. Listen for the other rest too: when the words come a second time, the bass is silent at first.</p><div data-drums="bols"></div><div class="row"><button class="play" data-play="bols" data-own>Play</button></div></div><div><p class="now" id="bols-now" data-own>Theme</p><div class="grid" id="bols-grid"></div></div></div><div class="vote" data-v="Bols that move"></div></section>
 
@@ -70,6 +90,7 @@ html[lang=mr] :is(h1,h2){line-height:1.25}.lang{margin-bottom:14px;display:flex;
 <label for="wish">What would you like in place of these?</label><textarea id="wish" rows="3"></textarea>
 <div class="row"><button class="play" id="send">Send</button><button id="copy">Copy my answers</button></div><p id="copied" data-own role="status"></p><textarea id="out" rows="8" hidden aria-label="Your answers as text" readonly></textarea>
 </section>
+<div id="ft"><button id="bk" data-own></button><span id="cnt" data-own></span><button id="nx" data-own></button></div>
 <footer><p>© 2027 The makers of this app. All rights reserved for the text, design and arrangements of this demo. It is unfinished, and no tabla player has checked it yet. It is meant for the invited person only: please do not copy it, post it or pass it on. The recordings and sources below belong to their owners and are used under their own licences.</p><p lang="en">Tabla strokes: <a href="https://doi.org/10.5281/zenodo.4327350">Subodh Deolekar</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed. Bass strokes: mmiron on Freesound, changed. Harmonium: donyaquick on Freesound. Bols of the old Delhi kayda: <a href="https://zenodo.org/records/24908253">4-way tabla set</a>, Rohit M. A., Amitrajit Bhattacharjee and Preeti Rao, CC BY 4.0, shortened. Sound around the head: MIT KEMAR measurements, Bill Gardner and Keith Martin, 1994. First kayda: from a theme printed by S. K. Varma, variations our own. Melody under the kaydas: B. S. Sharma, Tal Prakash, 1963. The singer's line is our own.</p></footer>
 
 <script>const SOUND={
@@ -203,7 +224,12 @@ const MR={
 "Copy my answers":"माझ्या उत्तरांची प्रत करा",
 "Copied. Now paste it into a message.":"प्रत झाली. आता ती संदेशात चिकटवा.",
 "Please copy the text below.":"कृपया खालील मजकुराची प्रत करा.",
-"© 2027 The makers of this app. All rights reserved for the text, design and arrangements of this demo. It is unfinished, and no tabla player has checked it yet. It is meant for the invited person only: please do not copy it, post it or pass it on. The recordings and sources below belong to their owners and are used under their own licences.":"© 2027 या अ‍ॅपचे निर्माते. या नमुन्यातील मजकूर, रचना आणि मांडणी यांचे सर्व हक्क राखीव. हे काम अपूर्ण आहे आणि अजून कोणत्याही तबलावादकाने तपासलेले नाही. हे फक्त निमंत्रित व्यक्तीसाठी आहे: कृपया याची प्रत करू नका, कुठेही टाकू नका किंवा पुढे पाठवू नका. खालील ध्वनिमुद्रणे आणि स्रोत त्यांच्या मालकांचे आहेत आणि त्यांच्या परवान्यांनुसार वापरले आहेत."
+"© 2027 The makers of this app. All rights reserved for the text, design and arrangements of this demo. It is unfinished, and no tabla player has checked it yet. It is meant for the invited person only: please do not copy it, post it or pass it on. The recordings and sources below belong to their owners and are used under their own licences.":"© 2027 या अ‍ॅपचे निर्माते. या नमुन्यातील मजकूर, रचना आणि मांडणी यांचे सर्व हक्क राखीव. हे काम अपूर्ण आहे आणि अजून कोणत्याही तबलावादकाने तपासलेले नाही. हे फक्त निमंत्रित व्यक्तीसाठी आहे: कृपया याची प्रत करू नका, कुठेही टाकू नका किंवा पुढे पाठवू नका. खालील ध्वनिमुद्रणे आणि स्रोत त्यांच्या मालकांचे आहेत आणि त्यांच्या परवान्यांनुसार वापरले आहेत.",
+"Six ideas":"सहा कल्पना",
+"For musicians":"कलाकारांसाठी",
+"Back":"मागे",
+"Next":"पुढे",
+"Start":"सुरू करा"
 };
 let lang='en';try{lang=localStorage.getItem('mlang')||JSON.parse(localStorage.getItem('mq1')||'{}').lang||(/^mr/i.test(navigator.language)?'mr':'en')}catch{}
 if(lang!=='mr')lang='en';
@@ -301,10 +327,15 @@ $('#send').onclick=async()=>{const tell=x=>$('#copied').textContent=T(x),every=a
  id||=Date.now().toString(36)+Math.random().toString(36).slice(2,8);keep();$('#send').disabled=true;tell('Sending ...');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
  try{const r=await fetch(SEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ac.signal,body:JSON.stringify({id,name,lang,answers:due})});if(!(await r.json()).ok)throw 0;due.forEach(a=>sent[a.no]=a.answer);keep();tell('Saved. Thank you!')}catch{tell('Not saved. Your answers are still here. Please check the internet and press Send again.')}
  clearTimeout(to);$('#send').disabled=false};
+// --- On a phone one screen at a time: the welcome, six demos, the answers, the credits
+const small=matchMedia('(max-width:600px)'),SCREENS=[...$$('header,section'),$('footer')];let now=0;
+const screen=()=>{document.documentElement.classList.toggle('ph',small.matches);const top=$('.top'),f=small.matches;if(f!==(top.parentNode===document.body))f?document.body.prepend(top):$('header').prepend(top);
+ SCREENS.forEach((x,i)=>x.classList.toggle('cur',i===now));SCREENS[now].scrollTop=0;$('#bk').textContent=T('Back');$('#nx').textContent=T(now?'Next':'Start');$('#bk').disabled=!now;$('#nx').disabled=now===SCREENS.length-1;$('#cnt').textContent=now>0&&now<7?now+' / 6':''};
+const turn=d=>{stop();document.activeElement?.blur?.();now=Math.max(0,Math.min(SCREENS.length-1,now+d));screen()};$('#bk').onclick=()=>turn(-1);$('#nx').onclick=()=>turn(1);small.addEventListener('change',screen);
 // --- All texts, again after each change of language. What was ticked, written and built stays.
 const all=()=>{stop();texts();$$('[data-play]').forEach(b=>b.textContent=T('Play'));$$('#singer-map [data-t]').forEach(t=>t.textContent=T(t.dataset.t));
  $('#bols-now').textContent=T('Theme');$('#singer-now').textContent=T('Three surprises are coming');$('#story-now').textContent=T('An old kayda of Delhi');$('#story-text').textContent=T('What is a kayda, and where does it come from? One minute, told while one is played.');$('#copied').textContent='';
- tellHand();grid($('#bols-grid'),DHAGE[0]);grid($('#story-grid'),DHATI[0]);picks();ticks();draw()};
+ tellHand();grid($('#bols-grid'),DHAGE[0]);grid($('#story-grid'),DHATI[0]);picks();ticks();draw();screen()};
 for(const l of['en','mr'])document.getElementById('l-'+l).onclick=()=>{lang=l;try{localStorage.setItem('mlang',l)}catch{}all()};
 all();
 }
