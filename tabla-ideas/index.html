@@ -5,52 +5,51 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600;700&display=swap">
 <style>
-:root{color-scheme:light;--sun:#f7b719;--deep:#eaa200;--ink:#1d1412;--skin:#fff3d6;--red:#b3201f;--line:#1d141240}
+:root{color-scheme:light;--ink:#1d1412;--paper:#fff;--soft:#f3f1ee;--red:#b3201f;--line:#1d141230}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--sun);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big,button{font-family:"Baloo 2","Noto Sans Devanagari",system-ui,sans-serif}
 h1{font-size:clamp(36px,7vw,52px);line-height:1.02;margin:0 0 10px;font-weight:800}
 h2{font-size:clamp(28px,5vw,38px);line-height:1.08;margin:0 0 6px;font-weight:800}
 p{margin:0 0 12px;max-width:62ch}
 section,header,footer{padding:clamp(28px,5vw,56px) max(16px,calc((100vw - 1040px)/2),5vw)}
-section:nth-of-type(even){background:var(--skin)}section:nth-of-type(3){background:var(--ink);color:var(--skin)}section:nth-of-type(3){--line:#fff3d640}
+section+section{border-top:1px solid var(--line)}#answers{background:var(--soft)}
 header{padding-bottom:0}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 40px;align-items:center}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 button{min-height:46px;padding:8px 20px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font-size:17px;font-weight:700;cursor:pointer}
-button:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--red);outline-offset:2px}
-section:nth-of-type(3) button:focus-visible{outline-color:var(--sun)}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--red);outline-offset:2px}
 button.play{background:var(--red);border-color:var(--red);color:#fff;font-size:20px;min-width:136px}
-button[aria-pressed=true]:not(.play){background:var(--ink);color:var(--skin);border-color:var(--ink)}
-section:nth-of-type(3) button[aria-pressed=true]:not(.play){background:var(--sun);color:var(--ink);border-color:var(--sun)}
+button[aria-pressed=true]:not(.play){background:var(--ink);color:var(--paper);border-color:var(--ink)}
 button:disabled{opacity:.4;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.vote{border-top:2px solid var(--line);padding-top:14px;margin-top:22px}.vote button{font-size:15px;padding:6px 16px}
+.vote{padding-top:4px;margin-top:22px}.vote button{font-size:15px;padding:6px 16px}
 .now{font:800 clamp(24px,5vw,34px)/1.15 "Baloo 2",system-ui,sans-serif;min-height:1.2em;margin:0 0 8px}
 .grid{display:grid;gap:6px}
 .vib{display:grid;grid-template-columns:42px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
-.mark{display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--skin);align-self:center}
+.mark{display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);align-self:center}
 .mark.o{background:none;color:var(--ink);border:3px solid var(--ink)}
 .cell{border:2px solid var(--line);border-radius:10px;padding:5px 2px;text-align:center;font:700 clamp(14px,3.6vw,19px)/1.2 "Baloo 2",sans-serif;min-height:54px;display:grid;place-content:center}
 .cell small{display:block;font:400 13px/1.25 Mukta,"Noto Sans Devanagari",sans-serif}
-.cell.on{background:var(--ink);color:var(--skin);border-color:var(--ink)}
+.cell.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 svg{display:block;width:100%;height:auto}
 .hit{animation:hit .22s ease-out}@keyframes hit{from{transform:scale(1.07)}to{transform:scale(1)}}
 .drum{transform-box:fill-box;transform-origin:center}
 .blocks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:12px 0}
 .b{min-height:58px;border-radius:12px;border:0;color:#fff;background:var(--ink);padding:4px;font-size:clamp(12px,3.1vw,16px);line-height:1.15}
-.b.s3{background:var(--red)}.b.s2{background:#22605c}.b.s1{background:#6a3d8a}.b.r{background:#8a5a12}.b.fix{background:var(--ink);opacity:1;cursor:default}.b.gap{background:none;border:2px dashed var(--line)}
-.b.on{box-shadow:0 0 0 4px var(--sun),0 0 0 7px var(--ink)}
+.b.s3{background:var(--red)}.b.s2{background:#f3d6d4;color:var(--ink)}.b.s1{background:var(--paper);color:var(--ink);border:2px solid var(--ink)}.b.r{background:#dedad5;color:var(--ink)}.b.fix{background:var(--ink);opacity:1;cursor:default}.b.gap{background:none;border:2px dashed var(--line)}
+.b.on{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
 .pick .b{padding:8px 18px;font-size:17px}
-textarea,select{width:100%;max-width:640px;font:17px Mukta,system-ui,sans-serif;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);display:block;margin:4px 0 16px}
+textarea,select,input{width:100%;max-width:640px;font:17px Mukta,system-ui,sans-serif;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);display:block;margin:4px 0 16px}
 label{font-weight:700}a{color:inherit}
 .story{font:700 clamp(21px,4vw,29px)/1.28 "Baloo 2",system-ui,sans-serif;min-height:5.2em;margin:0}
 @media(prefers-reduced-motion:reduce){.hit{animation:none}html{scroll-behavior:auto}}
 footer{font-size:11px;line-height:1.45;color:#5a5347;padding-block:20px}footer p{max-width:130ch;margin:0 0 6px}footer a{color:inherit}
-html[lang=mr] :is(h1,h2){line-height:1.25}.lang{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.lang button{font:700 15px Mukta,"Noto Sans Devanagari",system-ui,sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}.lang button[aria-pressed=true]{background:#1d1412;color:#fff3d6;border-color:#1d1412}
+.hm{float:left;display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:15px;text-decoration:none}.hm:hover{background:var(--ink);color:var(--paper)}.hm:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+html[lang=mr] :is(h1,h2){line-height:1.25}.lang{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.lang button{font:700 15px Mukta,"Noto Sans Devanagari",system-ui,sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}.lang button[aria-pressed=true]{background:#1d1412;color:#fff;border-color:#1d1412}
 [hidden]{display:none!important}.b.fix{display:grid;place-items:center;font:800 clamp(12px,3.1vw,16px)/1.15 "Baloo 2",sans-serif}@media(max-width:600px){#singer-map text{font-size:44px;transform:translateY(8px)}.vote button{padding:6px 12px;font-size:14px}}
 </style></head><body>
-<header><div class="lang" role="group" aria-label="Language"><button id="l-en">English</button><button id="l-mr" lang="mr">मराठी</button></div><p><a href="../home/">‹ Home</a></p><h1>Six ideas for tabla</h1><p>Each takes less than a minute. Listen or try, then tick what you think. Nobody is tested here, and “not for me” is a useful answer.</p><p><b>These are features of an app still being made.</b> This demo is only for a few selected tabla players, to hear what they think.</p></header>
+<header><a class="hm" href="../home/">‹ Home</a><div class="lang" role="group" aria-label="Language"><button id="l-en">English</button><button id="l-mr" lang="mr">मराठी</button></div><h1>Six ideas for tabla</h1><p>Each takes less than a minute. Listen or try, then tick what you think. Nobody is tested here, and “not for me” is a useful answer.</p><p><b>These are features of an app still being made.</b> This demo is only for a few selected tabla players, to hear what they think.</p></header>
 
 <section id="bols"><div class="two"><div><h2>Bols that move with the sound</h2><p>Read the kayda while you hear it. Every row is four beats, and the open circle marks khali. Listen for the other rest too: when the words come a second time, the bass is silent at first.</p><div data-drums="bols"></div><div class="row"><button class="play" data-play="bols" data-own>Play</button></div></div><div><p class="now" id="bols-now" data-own>Theme</p><div class="grid" id="bols-grid"></div></div></div><div class="vote" data-v="Bols that move"></div></section>
 
@@ -64,11 +63,12 @@ html[lang=mr] :is(h1,h2){line-height:1.25}.lang{margin-bottom:14px;display:flex;
 
 <section id="story"><div class="two"><div><h2>The story of the kayda</h2><p class="story" id="story-text" data-own>What is a kayda, and where does it come from? One minute, told while one is played.</p><div class="row"><button class="play" data-play="story" data-own>Play</button></div></div><div><p class="now" id="story-now" data-own>An old kayda of Delhi</p><div class="grid" id="story-grid"></div></div></div><div class="vote" data-v="Story of the kayda"></div></section>
 
-<section id="answers"><h2>Your answers</h2><p>They stay on this device. Copy them and send them to the person who gave you this page.</p>
+<section id="answers"><h2>Your answers</h2><p>Write your name and press Send. Until then your answers stay on this device. You can send again later if you change or add something.</p>
+<label for="name">Your name</label><input id="name" autocomplete="name" maxlength="80">
 <label for="who">You are</label><select id="who"><option value="Please choose">Please choose</option><option value="A tabla student">A tabla student</option><option value="A tabla player">A tabla player</option><option value="A teacher">A teacher</option><option value="A singer">A singer</option><option value="Another musician">Another musician</option><option value="New to this music">New to this music</option></select>
 <label for="unclear">What did you not understand?</label><textarea id="unclear" rows="3"></textarea>
 <label for="wish">What would you like in place of these?</label><textarea id="wish" rows="3"></textarea>
-<div class="row"><button class="play" id="copy">Copy my answers</button><span id="copied" data-own role="status"></span></div><textarea id="out" rows="8" hidden aria-label="Your answers as text" readonly></textarea>
+<div class="row"><button class="play" id="send">Send</button><button id="copy">Copy my answers</button></div><p id="copied" data-own role="status"></p><textarea id="out" rows="8" hidden aria-label="Your answers as text" readonly></textarea>
 </section>
 <footer><p>© 2027 The makers of this app. All rights reserved for the text, design and arrangements of this demo. It is unfinished, and no tabla player has checked it yet. It is meant for the invited person only: please do not copy it, post it or pass it on. The recordings and sources below belong to their owners and are used under their own licences.</p><p lang="en">Tabla strokes: <a href="https://doi.org/10.5281/zenodo.4327350">Subodh Deolekar</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed. Bass strokes: mmiron on Freesound, changed. Harmonium: donyaquick on Freesound. Bols of the old Delhi kayda: <a href="https://zenodo.org/records/24908253">4-way tabla set</a>, Rohit M. A., Amitrajit Bhattacharjee and Preeti Rao, CC BY 4.0, shortened. Sound around the head: MIT KEMAR measurements, Bill Gardner and Keith Martin, 1994. First kayda: from a theme printed by S. K. Varma, variations our own. Melody under the kaydas: B. S. Sharma, Tal Prakash, 1963. The singer's line is our own.</p></footer>
 
@@ -181,7 +181,15 @@ const MR={
 "…so that the last stroke falls exactly on beat one.":"…म्हणजे शेवटचा धा बरोबर समेवर येतो.",
 "Sam! That is a kayda: a few words, one rule, and no end to what you can say.":"सम! हाच कायदा: मोजके बोल, एक नियम आणि असंख्य शक्यता.",
 "Your answers":"तुमची उत्तरे",
-"They stay on this device. Copy them and send them to the person who gave you this page.":"ती फक्त याच फोनवर किंवा संगणकावर राहतात. त्यांची प्रत करा आणि ज्यांनी तुम्हाला हे पान पाठवले त्यांना पाठवा.",
+"Write your name and press Send. Until then your answers stay on this device. You can send again later if you change or add something.":"तुमचे नाव लिहा आणि पाठवा दाबा. तोपर्यंत तुमची उत्तरे फक्त याच फोनवर किंवा संगणकावर राहतात. नंतर काही बदलले किंवा वाढवले तर पुन्हा पाठवता येते.",
+"Your name":"तुमचे नाव",
+"Send":"पाठवा",
+"Nothing is ticked or written yet.":"अजून कुठेही खूण केलेली नाही किंवा काही लिहिलेले नाही.",
+"Please write your name first.":"कृपया आधी तुमचे नाव लिहा.",
+"Sending ...":"पाठवत आहे ...",
+"Saved. Thank you!":"जतन झाले. धन्यवाद!",
+"Everything is already saved. Thank you!":"सर्व आधीच जतन झाले आहे. धन्यवाद!",
+"Not saved. Your answers are still here. Please check the internet and press Send again.":"जतन झाले नाही. तुमची उत्तरे इथेच आहेत. कृपया इंटरनेट तपासा आणि पुन्हा पाठवा दाबा.",
 "You are":"तुम्ही",
 "Please choose":"कृपया निवडा",
 "A tabla student":"तबल्याचे विद्यार्थी",
@@ -213,10 +221,10 @@ const light=(el,m)=>el.querySelectorAll('.cell').forEach((c,i)=>c.classList.togg
 // --- Two drum heads from above: the small right drum, the large left one with its black spot off the middle.
 const TEXTS=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.data.replace(/\s+/g,' ').trim();if(t&&!n.parentElement.closest('script,svg,.lang,p[lang=en],[data-own]'))TEXTS.push([n,t,/^\s/.test(n.data)?' ':'',/\s$/.test(n.data)?' ':''])}}
 const texts=()=>{document.documentElement.lang=lang;for(const[n,t,a,b]of TEXTS)n.data=a+T(t)+b;for(const l of['en','mr'])document.getElementById('l-'+l).setAttribute('aria-pressed',l===lang)};
-$$('[data-drums]').forEach(d=>{const head=(x,r,sx,sr,n)=>`<g class="drum" data-d="${n}"><circle cx="${x}" cy="150" r="${r}" fill="#7a3b1d"/><circle cx="${x}" cy="150" r="${r-9}" fill="#fff3d6" stroke="#1d1412" stroke-width="3" stroke-dasharray="9 6"/><circle class="skin" cx="${x}" cy="150" r="${r-20}" fill="#ffe2a0" stroke="#caa04d" stroke-width="3"/><circle cx="${sx}" cy="150" r="${sr}" fill="#1d1412"/><text x="${sx}" y="159" text-anchor="middle" fill="#fff3d6" font-family="Baloo 2" font-weight="800" font-size="30"></text></g>`;
+$$('[data-drums]').forEach(d=>{const head=(x,r,sx,sr,n)=>`<g class="drum" data-d="${n}"><circle cx="${x}" cy="150" r="${r}" fill="#1d1412"/><circle cx="${x}" cy="150" r="${r-9}" fill="#fff" stroke="#1d1412" stroke-width="3" stroke-dasharray="9 6"/><circle class="skin" cx="${x}" cy="150" r="${r-20}" fill="#f3f1ee" stroke="#1d141230" stroke-width="3"/><circle cx="${sx}" cy="150" r="${sr}" fill="#1d1412"/><text x="${sx}" y="159" text-anchor="middle" fill="#fff" font-family="Baloo 2" font-weight="800" font-size="30"></text></g>`;
  d.innerHTML=`<svg viewBox="0 0 520 300" role="img" aria-label="The left drum and the right drum from above">${head(165,142,182,60,'left')}${head(405,100,405,44,'right')}</svg>`});
 const SIDE={D:['right','left'],I:['right','left'],g:['left'],k:['left'],T:['right'],N:['right'],A:['right'],t:['right']};
-const hit=(box,c,mine)=>{for(const s of SIDE[c]){const g=document.querySelector(`[data-drums=${box}] [data-d=${s}]`),t=g.querySelector('text'),k=g.querySelector('.skin');const you=mine===s;k.setAttribute('fill',you?'#ff8f7a':s==='left'&&c==='k'?'#d9c79a':'#fff');clearTimeout(g.w);g.w=setTimeout(()=>k.setAttribute('fill','#ffe2a0'),150);t.textContent=you?T('you'):NAME[c][script()];g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit')}};
+const hit=(box,c,mine)=>{for(const s of SIDE[c]){const g=document.querySelector(`[data-drums=${box}] [data-d=${s}]`),t=g.querySelector('text'),k=g.querySelector('.skin');const you=mine===s;k.setAttribute('fill',you?'#e58a86':s==='left'&&c==='k'?'#cfcac3':'#f3d6d4');clearTimeout(g.w);g.w=setTimeout(()=>k.setAttribute('fill','#f3f1ee'),150);t.textContent=you?T('you'):NAME[c][script()];g.classList.remove('hit');void g.getBoundingClientRect();g.classList.add('hit')}};
 const still=box=>$$(`[data-drums=${box}] text`).forEach(t=>t.textContent='');
 
 // --- Sound. All parts of a demo begin together; only their loudness changes.
@@ -236,10 +244,10 @@ const shown=(el,lines)=>m=>{const i=Math.min(lines.length-1,Math.floor(m/16));if
 // The singer's notes: first beat, pitch, length. 0 is where the tabla begins.
 const SUNG=[];{const add=(at,l,s=1)=>{for(const[n,d]of l){SUNG.push([at,n,d*s]);at+=d*s}},mu=s=>add(s-8,[[-1,1],[2,1],[4,1],[6,1],[7,1],[6,1],[4,1],[2,1]]),re=s=>add(s,[[4,3],[2,1],[4,1],[2,1],[0,2]]);mu(16);re(16);mu(32);add(32,[[4,11]]);add(44,[[2,1],[4,1],[6,1],[2,1]]);add(48,[[4,3],[2,1],[0,2]]);re(64);add(76,[[-1,1],[2,1],[4,1],[6,1],[7,1],[6,1],[4,1],[2,1]],.5);re(80);mu(96);add(96,[[4,4]])}
 const SAY=[[0,'The tabla waits for the singer'],[8,'The singer begins, and lands on beat one'],[24,'The same line comes again'],[33,'Surprise! One long note. Play softly'],[44,'Ready… now land together'],[49,'The line goes on'],[54,'Surprise! Silence. Your turn'],[64,'Welcome back, on beat one'],[72,'Surprise! The singer should be here. Keep going'],[76,'Late, and twice as fast!'],[80,'Together again'],[88,'The last time'],[96,'And home']];
-$('#singer-map').innerHTML=Array.from({length:7},(_,i)=>`<line x1="${i*155+8}" x2="${i*155+8}" y1="8" y2="242" stroke="#fff3d6" stroke-opacity=".35" stroke-width="2"/>`).join('')+[[32,44,'holds'],[54,64,'silent'],[72,76,'late']].map(([a,b,w])=>`<rect x="${8+a*9.69}" y="8" width="${(b-a)*9.69}" height="234" fill="#b3201f"/><text x="${8+(a+b)/2*9.69}" y="34" text-anchor="middle" fill="#fff" font-family="Baloo 2" font-weight="700" font-size="24" data-t="${w}">${w}</text>`).join('')+SUNG.map(([a,n,d])=>`<rect x="${8+a*9.69}" y="${128-n*10}" width="${Math.max(3,d*9.69-2)}" height="11" rx="5" fill="#f7b719"/>`).join('')+Array.from({length:96},(_,m)=>{const loud=m>=56&&m<64;return`<rect x="${9+m*9.69}" y="${loud?180:m%16?200:186}" width="6" height="${loud?50:m%16?22:44}" rx="3" fill="#fff3d6" fill-opacity="${m>32&&m<47||m>72&&m<80?.5:1}"/>`}).join('')+'<line id="head" y1="4" y2="246" stroke="#fff" stroke-width="4" x1="8" x2="8"/>';
+$('#singer-map').innerHTML=Array.from({length:7},(_,i)=>`<line x1="${i*155+8}" x2="${i*155+8}" y1="8" y2="242" stroke="#1d1412" stroke-opacity=".2" stroke-width="2"/>`).join('')+[[32,44,'holds'],[54,64,'silent'],[72,76,'late']].map(([a,b,w])=>`<rect x="${8+a*9.69}" y="8" width="${(b-a)*9.69}" height="234" fill="#f3d6d4"/><text x="${8+(a+b)/2*9.69}" y="34" text-anchor="middle" fill="#b3201f" font-family="Baloo 2" font-weight="700" font-size="24" data-t="${w}">${w}</text>`).join('')+SUNG.map(([a,n,d])=>`<rect x="${8+a*9.69}" y="${128-n*10}" width="${Math.max(3,d*9.69-2)}" height="11" rx="5" fill="#b3201f"/>`).join('')+Array.from({length:96},(_,m)=>{const loud=m>=56&&m<64;return`<rect x="${9+m*9.69}" y="${loud?180:m%16?200:186}" width="6" height="${loud?50:m%16?22:44}" rx="3" fill="#1d1412" fill-opacity="${m>32&&m<47||m>72&&m<80?.5:1}"/>`}).join('')+'<line id="head" y1="4" y2="246" stroke="#1d1412" stroke-width="4" x1="8" x2="8"/>';
 // The head from above
 const spot=(p,r)=>{const a=p/16*2*Math.PI-Math.PI/2;return[200+Math.cos(a)*r,200+Math.sin(a)*r]};
-$('#round-map').innerHTML=`<circle cx="200" cy="200" r="150" fill="none" stroke="#1d141240" stroke-width="3"/><path d="M200 118l-16 26h32z" fill="#1d1412"/><ellipse cx="200" cy="200" rx="52" ry="62" fill="#1d1412"/><rect x="134" y="176" width="22" height="48" rx="10" fill="#b3201f"/><rect x="244" y="176" width="22" height="48" rx="10" fill="#b3201f"/>`+Array.from({length:16},(_,i)=>{const[x,y]=spot(i,150),o=i===8;return`<circle cx="${x}" cy="${y}" r="${i%4?10:20}" fill="${o?'#f7b719':'#1d1412'}" stroke="#1d1412" stroke-width="4"/>`+(i%4?'':`<text x="${x}" y="${y+8}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="23" fill="${o?'#1d1412':'#fff3d6'}">${['X','2','0','3'][i/4]}</text>`)}).join('')+'<circle id="walker" r="15" cx="200" cy="82" fill="#b3201f" stroke="#fff" stroke-width="4"/>';
+$('#round-map').innerHTML=`<circle cx="200" cy="200" r="150" fill="none" stroke="#1d141240" stroke-width="3"/><path d="M200 118l-16 26h32z" fill="#1d1412"/><ellipse cx="200" cy="200" rx="52" ry="62" fill="#1d1412"/><rect x="134" y="176" width="22" height="48" rx="10" fill="#b3201f"/><rect x="244" y="176" width="22" height="48" rx="10" fill="#b3201f"/>`+Array.from({length:16},(_,i)=>{const[x,y]=spot(i,150),o=i===8;return`<circle cx="${x}" cy="${y}" r="${i%4?10:20}" fill="${o?'#fff':'#1d1412'}" stroke="#1d1412" stroke-width="4"/>`+(i%4?'':`<text x="${x}" y="${y+8}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="23" fill="${o?'#1d1412':'#fff'}">${['X','2','0','3'][i/4]}</text>`)}).join('')+'<circle id="walker" r="15" cx="200" cy="82" fill="#b3201f" stroke="#fff" stroke-width="4"/>';
 
 // --- Blocks
 const KIND=[{t:['Dg','IN','gN'],k:'s3'},{t:['IN','gN'],k:'s2'},{t:['Dt'],k:'s1'},{t:['D-'],k:'r'}],shut=t=>t.replace(/[DIg]/g,c=>({D:'A',I:'T',g:'k'})[c]);
@@ -277,13 +285,22 @@ $$('#hands-pick button').forEach(b=>b.onclick=()=>{hand=b.dataset.h;$$('#hands-p
 $$('#round-pick button').forEach(b=>b.onclick=()=>{way=b.dataset.r;$$('#round-pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(run?.id==='round')DEMO.round.level()});
 
 
-// --- Answers, on this device only
+// --- Answers: kept on this device, and sent to the same sheet as those of the questions page (players/tools/web/answers_script.gs) when Send is pressed
 const KEY='six-tabla-ideas',VOTES=['I would open it again tomorrow','I would show it to a friend','Not for me'];let votes={};
-const FIELDS=['who','unclear','wish'];let old={};try{old=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-function keep(){try{localStorage.setItem(KEY,JSON.stringify({votes,mine,...Object.fromEntries(FIELDS.map(f=>[f,$('#'+f).value]))}))}catch{}}
+const FIELDS=['name','who','unclear','wish'];let old={};try{old=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+let id=old.id||'',sent=old.sent&&typeof old.sent==='object'?old.sent:{};if(!old.name)try{old.name=JSON.parse(localStorage.getItem('mq1')||'{}').who||''}catch{}
+function keep(){try{localStorage.setItem(KEY,JSON.stringify({id,sent,votes,mine,...Object.fromEntries(FIELDS.map(f=>[f,$('#'+f).value]))}))}catch{}}
 votes=old.votes&&typeof old.votes==='object'?old.votes:{};if(Array.isArray(old.mine)&&old.mine.every(i=>KIND[i])){const was=mine;mine=old.mine;if(used()>12)mine=was}FIELDS.forEach(f=>{const e=$('#'+f);if(old[f])e.value=old[f];e.oninput=keep});
 const ticks=()=>$$('.vote').forEach(v=>{const n=v.dataset.v;v.innerHTML='<div class="row" style="margin:0">'+VOTES.map((t,i)=>`<button data-i="${i}" aria-pressed="${!!votes[n]?.includes(i)}">${T(t)}</button>`).join('')+'</div>';v.onclick=e=>{if(e.target.dataset.i===undefined)return;const i=+e.target.dataset.i,had=votes[n]||[];votes[n]=had.includes(i)?had.filter(x=>x!==i):[...had.filter(x=>i===2?false:x!==2),i];v.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',votes[n].includes(j)));keep()}});
-$('#copy').onclick=async()=>{const t='Six tabla ideas\n'+`You are: ${$('#who').selectedIndex?$('#who').value:'not said'}\nLanguage: ${lang==='mr'?'Marathi':'English'}\n`+$$('.vote').map(v=>`${v.dataset.v}: ${(votes[v.dataset.v]||[]).slice().sort().map(i=>VOTES[i]).join('; ')||'no answer'}`).join('\n')+`\nNot understood: ${$('#unclear').value||'-'}\nWould like: ${$('#wish').value||'-'}`;$('#out').hidden=false;$('#out').value=t;try{await navigator.clipboard.writeText(t);$('#copied').textContent=T('Copied. Now paste it into a message.')}catch{$('#out').select();$('#copied').textContent=T('Please copy the text below.')}};
+$('#copy').onclick=async()=>{const t='Six tabla ideas\n'+`Name: ${$('#name').value.trim()||'-'}\nYou are: ${$('#who').selectedIndex?$('#who').value:'not said'}\nLanguage: ${lang==='mr'?'Marathi':'English'}\n`+$$('.vote').map(v=>`${v.dataset.v}: ${(votes[v.dataset.v]||[]).slice().sort().map(i=>VOTES[i]).join('; ')||'no answer'}`).join('\n')+`\nNot understood: ${$('#unclear').value||'-'}\nWould like: ${$('#wish').value||'-'}`;$('#out').hidden=false;$('#out').value=t;try{await navigator.clipboard.writeText(t);$('#copied').textContent=T('Copied. Now paste it into a message.')}catch{$('#out').select();$('#copied').textContent=T('Please copy the text below.')}};
+const SEND='https://script.google.com/macros/s/AKfycbyRQRTjYBXft2mroAQWvykQ_hDBQhEjJI_CqXYDMjMnxOOTtWs4swiJ6vi2dbP_ezo0PA/exec';
+// One row each: the six demos 1 to 6, then who, unclear, wish. Only what is new or changed goes out.
+const answers=()=>[...$$('.vote').map((v,i)=>[String(i+1),v.dataset.v,(votes[v.dataset.v]||[]).slice().sort().map(x=>VOTES[x]).join('; ')]),['7','You are',$('#who').selectedIndex?$('#who').value:''],['8','What did you not understand?',$('#unclear').value.trim()],['9','What would you like in place of these?',$('#wish').value.trim()]].map(([no,question,answer])=>({instrument:'Tabla ideas',no,question,answer}));
+$('#send').onclick=async()=>{const tell=x=>$('#copied').textContent=T(x),every=answers(),name=$('#name').value.trim(),due=every.filter(a=>a.answer!==(sent[a.no]||''));
+ if(!due.length&&!every.some(a=>a.answer))return tell('Nothing is ticked or written yet.');if(!name){tell('Please write your name first.');$('#name').focus();return}if(!due.length)return tell('Everything is already saved. Thank you!');
+ id||=Date.now().toString(36)+Math.random().toString(36).slice(2,8);keep();$('#send').disabled=true;tell('Sending ...');const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+ try{const r=await fetch(SEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ac.signal,body:JSON.stringify({id,name,lang,answers:due})});if(!(await r.json()).ok)throw 0;due.forEach(a=>sent[a.no]=a.answer);keep();tell('Saved. Thank you!')}catch{tell('Not saved. Your answers are still here. Please check the internet and press Send again.')}
+ clearTimeout(to);$('#send').disabled=false};
 // --- All texts, again after each change of language. What was ticked, written and built stays.
 const all=()=>{stop();texts();$$('[data-play]').forEach(b=>b.textContent=T('Play'));$$('#singer-map [data-t]').forEach(t=>t.textContent=T(t.dataset.t));
  $('#bols-now').textContent=T('Theme');$('#singer-now').textContent=T('Three surprises are coming');$('#story-now').textContent=T('An old kayda of Delhi');$('#story-text').textContent=T('What is a kayda, and where does it come from? One minute, told while one is played.');$('#copied').textContent='';
