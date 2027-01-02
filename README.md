@@ -1,6 +1,6 @@
 # Questions for musicians
 
-A web page with short listening examples and questions about harmonium, tabla, violin, singing and raga, in English and Marathi.
+A web page with ten short listening questions about harmonium and tabla, in English and Marathi.
 
 `questions` is the page. The examples are in `a`. The first address, `index.html`, sends people on to `home`. The music was made by computer.
 
