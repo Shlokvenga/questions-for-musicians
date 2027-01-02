@@ -108,6 +108,8 @@ body.ph{height:100vh;height:100dvh;overflow:hidden;padding:0;display:flex;flex-d
 .ph nav{margin:8px 12px 0;padding:2px;gap:0;border:0;border-radius:9px;background:light-dark(#76768020,#7676803d)}.ph nav button,.ph nav [aria-pressed=true]{border:0;border-radius:7px;min-height:32px;font-weight:500;font-size:clamp(13px,3.8vw,15px);color:var(--ink)}.ph nav [aria-pressed=true]{background:light-dark(#fff,#63565c);font-weight:600;box-shadow:0 1px 4px #0000002b}
 h2.g,.q h3.h,.send h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Mukta,"Noto Sans Devanagari",sans-serif;font-weight:700;letter-spacing:-.01em}html[lang=mr] :is(h2.g,.q h3.h,.send h2){letter-spacing:0}
 @media(max-width:600px) and (max-height:600px){.ph .send [data-t=priv]{display:none}.ph .send h2{font-size:19px;margin:0}.ph .send p{font-size:14px;margin-bottom:6px}.ph .send #tip{height:48px;min-height:48px}.ph .q,.ph .q:nth-of-type(even){padding-top:5px;padding-bottom:0}.ph .q h3.h{font-size:18px;margin-bottom:5px}}
+.ph .q .ln{border-top:1px solid light-dark(#d9cdd1,#4a3a42);padding-top:10px;margin-top:2px}
+@media(max-width:600px) and (max-height:600px){.ph .q .ln{padding-top:6px;margin-top:0}}
 .ph.start .tx{display:none}.ph.start .ttl{visibility:hidden}
 #all .sub{padding-left:2.2em;min-height:40px;font-size:15.5px;color:var(--mut)}
 </style></head><body>
@@ -154,12 +156,15 @@ const draw=()=>{const L=S.lang,t=T[L];document.documentElement.lang=L;
 
 // --- on a phone: one screen at a time. flat is the list of screens: the welcome, every step of every question, then Send
 let flat=[],now=0;
+const U0=q=>q.querySelector(':scope>p');
 const lay=()=>{const on=phone.matches,B=document.body,list=$('list');B.classList.toggle('ph',on);const box=on?$('aud'):$('bar').firstElementChild;if($('pp').parentNode!==box)on?box.append($('pp'),$('sk'),$('tm')):(box.prepend($('pp')),box.append($('sk'),$('tm')));
  if(!on){B.classList.remove('start','end','menu');$('bar').hidden=!cur;return}
  const t=T[S.lang],was=flat[now],id=was?.q?.dataset.q,step=was?.p;B.classList.remove('start','end','menu');list.classList.add('lay');
  let w=list.querySelector('.wel');if(!w){w=document.createElement('div');w.className='wel';list.prepend(w)}w.innerHTML=`<h1>${t.title}</h1><p>${t.i1}</p><p>${t.i2}</p>`;
  const H=list.clientHeight,Q=[...list.querySelectorAll('.q')];flat=[{wel:1}];
  Q.forEach(q=>{const h=q.querySelector('h3.h');const y=document.createElement('button');y.className='why';y.type='button';y.textContent='?';y.setAttribute('aria-label',t.aim);y.setAttribute('aria-expanded','false');y.onclick=()=>y.setAttribute('aria-expanded',q.classList.toggle('ask'));const st=document.createElement('span');st.className='st';st.textContent='8 / 88';h.append(st,y);
+  // a line above each thing we ask: above its text, or above the ticks when the text is in the same line
+  q.querySelectorAll('p.opts,textarea').forEach(a=>{let b=a.previousElementSibling,x=a;if(!b)return;const text=b.matches('p:not(.opts)')&&!b.querySelector('.pl');if(text)x=b;else if(a.matches('textarea'))return;b=x.previousElementSibling;if(x===U0(q)||!b||b.matches('h3'))return;x.classList.add('ln')});
   const U=[],add=(e,s)=>U.push({e:[].concat(e),s,tag:[].concat(e)[0]});
   const walk=(e,s)=>{if(e.matches('.s,.sn')){[...e.children].forEach((c,i)=>i||!c.querySelector('.pl')?walk(c,e):0)}
    else if(e.matches('.sc')){const R=[...e.querySelectorAll('tr')],G=[];R.forEach(r=>r.className==='br'||!G.length?G.push([r]):G.at(-1).push(r));G.forEach(g=>add(g,s))}

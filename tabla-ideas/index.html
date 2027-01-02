@@ -23,7 +23,7 @@ button.play{background:var(--red);border-color:var(--red);color:#fff;font-size:2
 button[aria-pressed=true]:not(.play){background:var(--ink);color:var(--paper);border-color:var(--ink)}
 button:disabled{opacity:.4;cursor:default}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.vote{padding-top:4px;margin-top:22px}.vote button{font-size:15px;padding:6px 16px}
+.vote{padding-top:14px;margin-top:20px;border-top:1px solid var(--line)}.vote .ask{margin:0 0 8px;font-weight:700}.vote button{font-size:15px;padding:6px 16px}
 .now{font:800 clamp(24px,5vw,34px)/1.15 "Baloo 2",system-ui,sans-serif;min-height:1.2em;margin:0 0 8px}
 .grid{display:grid;gap:6px}
 .vib{display:grid;grid-template-columns:42px repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}
@@ -61,13 +61,13 @@ h2,.now,.story{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system
 .ph button{min-height:42px;padding:4px 14px;font-size:15px;border-width:1.5px}.ph button.play{font-size:17px;min-width:110px}.ph .row{margin:4px 0 6px;gap:8px}
 .ph [data-drums] svg{width:auto;height:min(10vh,74px);margin:0}.ph #hands [data-drums] svg{width:auto;height:min(17vh,120px);margin:6px auto}.ph #round-map{width:auto;height:min(25vh,180px)}.ph #round-map,.ph #hands [data-drums] svg{max-width:100%}.ph #hands-pick button{padding:4px 9px;font-size:13.5px}.ph #hands-pick{gap:6px}.ph #singer-map{margin:10px 0}
 .ph .grid,.ph .vib{gap:4px}.ph .vib{grid-template-columns:30px repeat(4,minmax(0,1fr))}.ph .mark{width:26px;height:26px;font-size:15px}.ph .mark.o{border-width:2px}.ph .cell{min-height:38px;padding:1px;border-width:1px;border-radius:8px;font-size:15px;line-height:1.15}.ph .cell small{font-size:11px;line-height:1.15}
-.ph .vote{margin-top:auto;padding-top:8px}.ph .vote .row{display:grid;grid-template-columns:1.25fr 1.15fr .8fr;gap:6px;margin:0!important}.ph .vote button{border-radius:12px;min-height:50px;padding:4px 6px;font-size:13.5px;font-weight:600;line-height:1.2;border-width:1px;font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
+.ph #bols .two>div>[data-drums]{flex:0 0 auto}.ph #blocks .b{min-height:38px}.ph #blocks .blocks,.ph #blocks>.row{margin:2px 0 4px}.ph #blocks .pick .b{min-height:36px}.ph .vote{margin-top:10px;padding:8px 0 10px;border-bottom:1px solid var(--line)}.ph .vote .ask{font-size:16px;margin:0 0 6px}.ph .vote .row{display:grid;grid-template-columns:1.25fr 1.15fr .8fr;gap:6px;margin:0!important}.ph .vote button{border-radius:12px;min-height:50px;padding:4px 6px;font-size:13.5px;font-weight:600;line-height:1.2;border-width:1px;font-family:Mukta,"Noto Sans Devanagari",system-ui,sans-serif}
 .ph .b{padding:2px;min-height:44px;font-size:12.5px;border-radius:9px}.ph .blocks{gap:4px;margin:4px 0 8px}.ph #blocks>p:last-of-type{display:none}.ph #blocks>p:not(.now){font-size:14px;margin-bottom:5px}.ph #ft{order:9}.ph #blocks .row button:not(.b){padding:4px 11px;min-width:0}.ph #blocks .row button.play{min-width:84px}.ph #blocks .row{gap:6px}.ph .pick .b{padding:3px 9px;font-size:14px;min-height:40px}
 .ph .story{font-size:17px;line-height:1.3;min-height:5.2em}
 .ph #answers{background:var(--paper)}.ph .vote button:not([aria-pressed=true]){border-color:var(--line)}.ph #answers label{font-size:15px}.ph #answers :is(input,select,textarea){font-size:16px;padding:7px 10px;margin:2px 0 8px;border-width:1px}.ph #answers textarea{height:56px;resize:none}.ph #answers #out{height:80px;flex:none}
 .ph footer.cur{font-size:13px;line-height:1.5}.ph footer p{font-size:13px;line-height:1.45}
 .ph #ft{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;flex:none;border-top:1px solid var(--line);padding:6px 12px calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:15px}.ph #ft button{min-height:46px;min-width:74px;border:1px solid var(--line)}.ph #ft #nx{background:var(--red);color:#fff;border-color:var(--red)}.ph #ft button:disabled{visibility:hidden}
-@media(max-width:600px) and (max-height:600px){.ph #bols [data-drums],.ph #blocks>p:not(.now){display:none}.ph #round-map{height:24vh}.ph .vote button{min-height:42px;font-size:12.5px}.ph p{font-size:14px;line-height:1.3}.ph .cell{min-height:34px}}
+@media(max-width:600px) and (max-height:600px){.ph #bols [data-drums],.ph #blocks>p:not(.now){display:none}.ph #round-map{height:20vh}.ph #hands [data-drums] svg{height:11vh;margin:2px auto}.ph .story{min-height:3.9em}.ph .vote{margin-top:6px;padding:5px 0 6px}.ph .vote .ask{font-size:15px;margin:0 0 3px}.ph button{min-height:38px}.ph .vote button{min-height:42px;font-size:12.5px}.ph p{font-size:14px;line-height:1.3}.ph .cell{min-height:34px}}
 </style></head><body>
 <header><div class="top"><a class="hm" href="../home/">‹ Home</a><span class="ttl">Six ideas</span><div class="lang" role="group" aria-label="Language"><button id="l-en">English</button><button id="l-mr" lang="mr">मराठी</button></div></div><h1>Six ideas for tabla</h1><p>Each takes less than a minute. Listen or try, then tick what you think. Nobody is tested here, and “not for me” is a useful answer.</p><p><b>These are features of an app still being made.</b> This demo is only for a few selected tabla players, to hear what they think.</p></header>
 
@@ -229,7 +229,8 @@ const MR={
 "For musicians":"कलाकारांसाठी",
 "Back":"मागे",
 "Next":"पुढे",
-"Start":"सुरू करा"
+"Start":"सुरू करा",
+"What do you think of this one?":"ही कल्पना कशी वाटली?"
 };
 let lang='en';try{lang=localStorage.getItem('mlang')||JSON.parse(localStorage.getItem('mq1')||'{}').lang||(/^mr/i.test(navigator.language)?'mr':'en')}catch{}
 if(lang!=='mr')lang='en';
@@ -317,7 +318,7 @@ const FIELDS=['name','who','unclear','wish'];let old={};try{old=JSON.parse(local
 let id=old.id||'',sent=old.sent&&typeof old.sent==='object'?old.sent:{};if(!old.name)try{old.name=JSON.parse(localStorage.getItem('mq1')||'{}').who||''}catch{}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify({id,sent,votes,mine,...Object.fromEntries(FIELDS.map(f=>[f,$('#'+f).value]))}))}catch{}}
 votes=old.votes&&typeof old.votes==='object'?old.votes:{};if(Array.isArray(old.mine)&&old.mine.every(i=>KIND[i])){const was=mine;mine=old.mine;if(used()>12)mine=was}FIELDS.forEach(f=>{const e=$('#'+f);if(old[f])e.value=old[f];e.oninput=keep});
-const ticks=()=>$$('.vote').forEach(v=>{const n=v.dataset.v;v.innerHTML='<div class="row" style="margin:0">'+VOTES.map((t,i)=>`<button data-i="${i}" aria-pressed="${!!votes[n]?.includes(i)}">${T(t)}</button>`).join('')+'</div>';v.onclick=e=>{if(e.target.dataset.i===undefined)return;const i=+e.target.dataset.i,had=votes[n]||[];votes[n]=had.includes(i)?had.filter(x=>x!==i):[...had.filter(x=>i===2?false:x!==2),i];v.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',votes[n].includes(j)));keep()}});
+const ticks=()=>$$('.vote').forEach(v=>{const n=v.dataset.v;v.innerHTML='<p class="ask">'+T('What do you think of this one?')+'</p><div class="row" style="margin:0">'+VOTES.map((t,i)=>`<button data-i="${i}" aria-pressed="${!!votes[n]?.includes(i)}">${T(t)}</button>`).join('')+'</div>';v.onclick=e=>{if(e.target.dataset.i===undefined)return;const i=+e.target.dataset.i,had=votes[n]||[];votes[n]=had.includes(i)?had.filter(x=>x!==i):[...had.filter(x=>i===2?false:x!==2),i];v.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',votes[n].includes(j)));keep()}});
 $('#copy').onclick=async()=>{const t='Six tabla ideas\n'+`Name: ${$('#name').value.trim()||'-'}\nYou are: ${$('#who').selectedIndex?$('#who').value:'not said'}\nLanguage: ${lang==='mr'?'Marathi':'English'}\n`+$$('.vote').map(v=>`${v.dataset.v}: ${(votes[v.dataset.v]||[]).slice().sort().map(i=>VOTES[i]).join('; ')||'no answer'}`).join('\n')+`\nNot understood: ${$('#unclear').value||'-'}\nWould like: ${$('#wish').value||'-'}`;$('#out').hidden=false;$('#out').value=t;try{await navigator.clipboard.writeText(t);$('#copied').textContent=T('Copied. Now paste it into a message.')}catch{$('#out').select();$('#copied').textContent=T('Please copy the text below.')}};
 const SEND='https://script.google.com/macros/s/AKfycbyRQRTjYBXft2mroAQWvykQ_hDBQhEjJI_CqXYDMjMnxOOTtWs4swiJ6vi2dbP_ezo0PA/exec';
 // One row each: the six demos 1 to 6, then who, unclear, wish. Only what is new or changed goes out.
