@@ -17,8 +17,9 @@ svg{width:100%;max-width:440px;height:auto;display:block}
 .b .go{background:#f7b719;color:#1d1412}a:hover .go{text-decoration:underline}a:focus-visible{outline:5px solid #b3201f;outline-offset:-8px}.b:focus-visible{outline-color:#f7b719}
 footer{padding:14px 5vw;font-size:11px;line-height:1.45;color:#6a635a}footer p{max-width:none;margin:0}
 @media(max-width:700px){main{grid-template-columns:minmax(0,1fr)}svg{max-width:250px}}
+html[lang=mr] :is(h1,h2){line-height:1.25}.lang{margin-bottom:14px;display:flex;gap:8px;justify-content:flex-end}.lang button{font:700 15px Mukta,"Noto Sans Devanagari",system-ui,sans-serif;min-height:44px;padding:6px 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}.lang button[aria-pressed=true]{background:#1d1412;color:#fff3d6;border-color:#1d1412}
 </style></head><body>
-<header><h1>Welcome. We need your ear.</h1><p>We are making an app for practice in Hindustani music. You are one of a few musicians we ask. Choose where to begin.</p></header>
+<header><div class="lang" role="group" aria-label="Language"><button id="l-en">English</button><button id="l-mr" lang="mr">मराठी</button></div><h1>Welcome. We need your ear.</h1><p>We are making an app for practice in Hindustani music. You are one of a few musicians we ask. Choose where to begin.</p></header>
 <main>
 <a class="a" href="../tabla-ideas/"><svg viewBox="0 0 520 300" aria-hidden="true"><circle cx="165" cy="150" r="142" fill="#7a3b1d"/><circle cx="165" cy="150" r="133" fill="#fff3d6" stroke="#1d1412" stroke-width="3" stroke-dasharray="9 6"/><circle cx="165" cy="150" r="122" fill="#ffe2a0" stroke="#caa04d" stroke-width="3"/><circle cx="182" cy="150" r="60" fill="#1d1412"/><circle cx="405" cy="150" r="100" fill="#7a3b1d"/><circle cx="405" cy="150" r="91" fill="#fff3d6" stroke="#1d1412" stroke-width="3" stroke-dasharray="9 6"/><circle cx="405" cy="150" r="80" fill="#ffe2a0" stroke="#caa04d" stroke-width="3"/><circle cx="405" cy="150" r="44" fill="#1d1412"/></svg>
 <div><h2>Six ideas for tabla</h2><p>For tabla players. Try six short demos and tell us which you would use again. About ten minutes.</p><span class="go">Try the demos</span></div></a>
@@ -26,4 +27,76 @@ footer{padding:14px 5vw;font-size:11px;line-height:1.45;color:#6a635a}footer p{m
 <div><h2>Questions for musicians</h2><p>For tabla, harmonium, violin and singing. Listen, tick what sounds right to you, and write if you like. Also in Marathi.</p><span class="go">Answer questions</span></div></a>
 </main>
 <footer><p>© 2027 The makers of this app. Still being made, for invited musicians only. Please do not copy or pass it on. Recordings belong to their owners and are credited on each page.</p></footer>
-</body></html>
+<script>{
+// --- English or Marathi, remembered for both pages. T gives the text in the language chosen.
+const MR={
+"‹ Home":"‹ मुख्य पान",
+"Welcome. We need your ear.":"नमस्कार. आम्हाला तुमचे कान हवे आहेत.",
+"We are making an app for practice in Hindustani music. You are one of a few musicians we ask. Choose where to begin.":"आम्ही हिंदुस्तानी संगीताच्या रियाजासाठी एक अ‍ॅप बनवत आहोत. मोजक्याच कलाकारांना आम्ही विचारत आहोत, त्यांपैकी तुम्ही एक आहात. कुठून सुरुवात करायची ते निवडा.",
+"Six ideas for tabla":"तबल्यासाठी सहा कल्पना",
+"For tabla players. Try six short demos and tell us which you would use again. About ten minutes.":"तबलावादकांसाठी. सहा छोटे नमुने वापरून पाहा आणि कोणता पुन्हा वापराल ते सांगा. साधारण दहा मिनिटे.",
+"Try the demos":"नमुने पाहा",
+"Questions for musicians":"कलाकारांसाठी प्रश्न",
+"For tabla, harmonium, violin and singing. Listen, tick what sounds right to you, and write if you like. Also in Marathi.":"तबला, हार्मोनियम, व्हायोलिन आणि गायन यांसाठी. ऐका, तुम्हाला योग्य वाटेल त्यावर खूण करा आणि हवे असल्यास लिहा.",
+"Answer questions":"उत्तरे द्या",
+"© 2027 The makers of this app. Still being made, for invited musicians only. Please do not copy or pass it on. Recordings belong to their owners and are credited on each page.":"© 2027 या अ‍ॅपचे निर्माते. काम अजून चालू आहे, फक्त निमंत्रित कलाकारांसाठी. कृपया याची प्रत करू नका किंवा पुढे पाठवू नका. ध्वनिमुद्रणे त्यांच्या मालकांची आहेत आणि त्यांची नावे प्रत्येक पानावर दिली आहेत.",
+"Each takes less than a minute. Listen or try, then tick what you think. Nobody is tested here, and “not for me” is a useful answer.":"प्रत्येकाला एका मिनिटाहून कमी वेळ लागतो. ऐका किंवा करून पाहा आणि तुमचे मत नोंदवा. ही कोणाचीही परीक्षा नाही. “माझ्यासाठी नाही” हेही उपयोगी उत्तर आहे.",
+"These are features of an app still being made.":"ही एका अ‍ॅपची वैशिष्ट्ये आहेत आणि ते अजून तयार होत आहे.",
+"This demo is only for a few selected tabla players, to hear what they think.":"हा नमुना फक्त काही निवडक तबलावादकांसाठी आहे, त्यांचे मत जाणून घेण्यासाठी.",
+"Play":"वाजवा","Stop":"थांबवा","Loading":"थांबा…","No sound":"आवाज नाही",
+"I would open it again tomorrow":"उद्या पुन्हा उघडेन","I would show it to a friend":"मित्राला दाखवेन","Not for me":"माझ्यासाठी नाही",
+"Bols that move with the sound":"आवाजाबरोबर सरकणारे बोल",
+"Read the kayda while you hear it. Every row is four beats, and the open circle marks khali. Listen for the other rest too: when the words come a second time, the bass is silent at first.":"कायदा ऐकता ऐकता वाचा. प्रत्येक ओळीत चार मात्रा आहेत आणि पोकळ वर्तुळ म्हणजे खाली. आणखी एक गोष्ट ऐका: तेच बोल दुसऱ्यांदा येतात तेव्हा सुरुवातीला डग्गा शांत असतो.",
+"Theme":"मुख",
+"One hand each":"एक हात तुमचा, एक अ‍ॅपचा",
+"The app plays one drum. You play the other, or tap it on the table. Change while it plays.":"अ‍ॅप एक वाद्य वाजवते. दुसरे तुम्ही वाजवा, किंवा टेबलावर ठेका धरा. वाजत असतानाही बदलता येते.",
+"Both hands":"दोन्ही हात","App plays right":"अ‍ॅप तबला (उजवा) वाजवेल","App plays left":"अ‍ॅप डग्गा वाजवेल",
+"Both hands play":"दोन्ही हात वाजत आहेत","You play the left drum":"तुम्ही डग्गा वाजवा","You play the right drum":"तुम्ही तबला वाजवा","you":"तुम्ही",
+"A singer who surprises you":"अचानक काही वेगळे करणारा गायक",
+"Imagine that the harmonium is the singer. Three times it does something you did not expect, as real singers do. Here the app plays the tabla. In practice that would be you.":"हार्मोनियम म्हणजे गायक आहे असे समजा. खरे गायक करतात तसे, तो तीन वेळा अनपेक्षित काही करतो. इथे तबला अ‍ॅप वाजवते. रियाजात तो तुम्ही वाजवाल.",
+"Three surprises are coming":"तीन अनपेक्षित गोष्टी येणार आहेत",
+"The tabla waits for the singer":"तबला गायकाची वाट पाहतो","The singer begins, and lands on beat one":"गायक सुरू करतो आणि समेवर येतो","The same line comes again":"तीच ओळ पुन्हा येते","Surprise! One long note. Play softly":"अनपेक्षित! एकच लांब स्वर. हळू वाजवा","Ready… now land together":"तयार राहा… आता एकत्र समेवर","The line goes on":"ओळ पुढे चालू","Surprise! Silence. Your turn":"अनपेक्षित! गायक शांत. आता तुमची पाळी","Welcome back, on beat one":"गायक पुन्हा समेवर आला","Surprise! The singer should be here. Keep going":"अनपेक्षित! गायक यायला हवा होता. ठेका चालू ठेवा","Late, and twice as fast!":"उशिरा आला, आणि दुप्पट वेगाने!","Together again":"पुन्हा एकत्र","The last time":"शेवटची वेळ","And home":"आणि सम",
+"holds":"लांब स्वर","silent":"शांत","late":"उशीर",
+"The tala around your head":"तुमच्या भोवती फिरणारा ताल",
+"Put on headphones.":"हेडफोन लावा.",
+"The melody walks around you, once in each round of sixteen beats. Beat one is in front, khali is behind. Close your eyes: can you feel where you are?":"सोळा मात्रांच्या प्रत्येक आवर्तनात लेहरा तुमच्या भोवती एकदा फिरतो. सम समोर आहे, खाली मागे आहे. डोळे मिटा: तुम्ही कुठल्या मात्रेवर आहात ते जाणवते का?",
+"Moving":"फिरणारा","Still":"स्थिर",
+"Many people hear left and right clearly, but behind less well.":"अनेकांना डावे आणि उजवे स्पष्ट ऐकू येते, पण मागचे तितके नाही.",
+"Kayda blocks":"कायद्याचे ठोकळे",
+"Build your own variation. Fill twelve beats with these blocks. The last four beats are fixed. You hear it twice: first with the bass, then with the bass resting, as the rule asks.":"तुमचा स्वतःचा पलटा बनवा. या ठोकळ्यांनी बारा मात्रा भरा. शेवटच्या चार मात्रा ठरलेल्या आहेत. तो दोनदा ऐकू येईल: आधी डग्ग्यासह, मग नियमाप्रमाणे डग्गा बंद ठेवून.",
+"Tap a block in the line to take it out. Then add another in its place.":"ओळीतला ठोकळा काढण्यासाठी त्यावर दाबा. मग त्याऐवजी दुसरा जोडा.",
+"Dha, and a breath":"धा, आणि एक विराम",
+"Surprise me":"अ‍ॅपला बनवू द्या","Clear":"सगळे काढा","Take out":"काढा:",
+"Sixteen beats: it fits":"सोळा मात्रा: बरोबर बसले","beats to fill":"मात्रा भरायच्या आहेत","beat to fill":"मात्रा भरायची आहे",
+"With the bass":"डग्ग्यासह","Now the bass rests, and returns":"आता डग्गा बंद, मग परत","Sam!":"सम!",
+"These blocks fill the twelve beats in":"या ठोकळ्यांनी बारा मात्रा",
+"ways. All are correct in number. Which are beautiful? That only you can say.":"प्रकारे भरता येतात. मात्रांच्या हिशेबाने सगळे बरोबर आहेत. त्यातले सुंदर कोणते? ते फक्त तुम्हीच सांगू शकता.",
+"The story of the kayda":"कायद्याची गोष्ट",
+"What is a kayda, and where does it come from? One minute, told while one is played.":"कायदा म्हणजे काय आणि तो कुठून आला? कायदा वाजत असताना एका मिनिटात सांगितलेली गोष्ट.",
+"An old kayda of Delhi":"दिल्लीचा एक जुना कायदा",
+"Theme, bass rests at first":"मुख, सुरुवातीला डग्गा बंद","Variation":"पलटा","Variation, bass rests at first":"पलटा, सुरुवातीला डग्गा बंद","Tihai: one phrase, three times":"तिहाई: एकच बोलसमूह, तीन वेळा","Tihai: lands on beat one":"तिहाई: समेवर येते",
+"Theme, with khali":"मुख, खालीसह","Double speed":"दुगुन","Variation, with khali":"पलटा, खालीसह","Tihai":"तिहाई","Home":"सम",
+"This is a kayda. The word means “rule”.":"हा एक कायदा आहे. या शब्दाचा अर्थ “नियम”.",
+"The same words again. But at first the deep drum is silent. Players call this half khali, empty.":"तेच बोल पुन्हा. पण सुरुवातीला डग्गा शांत आहे. या भागाला खाली म्हणतात, म्हणजे रिकामा.",
+"Tradition says it began in Delhi, about three hundred years ago. We know of no paper from that time.":"परंपरा सांगते की तो सुमारे तीनशे वर्षांपूर्वी दिल्लीत सुरू झाला. त्या काळचा लेखी पुरावा आम्हाला माहीत नाही.",
+"Teachers passed it on by ear. The rule: change the order, but use only the words of the theme.":"गुरूंनी तो ऐकवून शिष्यांना दिला. नियम असा: क्रम बदला, पण बोल फक्त मुखातलेच घ्या.",
+"And again with the empty part. It went to other cities, and each gave it a style of its own.":"आणि पुन्हा खालीसह. तो इतर शहरांत गेला आणि प्रत्येकाने त्याला आपली शैली दिली.",
+"Now the end: a tihai. One phrase, said three times…":"आता शेवट: तिहाई. एकच बोलसमूह, तीन वेळा…",
+"…so that the last stroke falls exactly on beat one.":"…म्हणजे शेवटचा धा बरोबर समेवर येतो.",
+"Sam! That is a kayda: a few words, one rule, and no end to what you can say.":"सम! हा आहे कायदा: थोडे बोल, एक नियम, आणि सांगण्यासारखे न संपणारे.",
+"Your answers":"तुमची उत्तरे",
+"They stay on this device. Copy them and send them to the person who gave you this page.":"ती याच फोनवर किंवा संगणकावर राहतात. त्यांची प्रत करा आणि ज्यांनी तुम्हाला हे पान दिले त्यांना पाठवा.",
+"You are":"तुम्ही","Please choose":"कृपया निवडा","A tabla student":"तबल्याचे विद्यार्थी","A tabla player":"तबलावादक","A teacher":"शिक्षक","A singer":"गायक","Another musician":"इतर कलाकार","New to this music":"या संगीतात नवीन",
+"What did you not understand?":"काय समजले नाही?",
+"What would you like in place of these?":"यांऐवजी तुम्हाला काय आवडेल?",
+"Copy my answers":"माझ्या उत्तरांची प्रत करा","Copied. Now paste it into a message.":"प्रत झाली. आता संदेशात पेस्ट करा.","Please copy the text below.":"कृपया खालील मजकूर कॉपी करा.",
+"© 2027 The makers of this app. All rights reserved for the text, design and arrangements of this demo. It is unfinished, and no tabla player has checked it yet. It is meant for the invited person only: please do not copy it, post it or pass it on. The recordings and sources below belong to their owners and are used under their own licences.":"© 2027 या अ‍ॅपचे निर्माते. या नमुन्यातील मजकूर, रचना आणि मांडणी यांचे सर्व हक्क राखीव. हे काम अपूर्ण आहे आणि अजून कोणत्याही तबलावादकाने तपासलेले नाही. हे फक्त निमंत्रित व्यक्तीसाठी आहे: कृपया याची प्रत करू नका, कुठेही टाकू नका किंवा पुढे पाठवू नका. खालील ध्वनिमुद्रणे आणि स्रोत त्यांच्या मालकांचे आहेत आणि त्यांच्या परवान्यांनुसार वापरले आहेत."
+};
+let lang='en';try{lang=localStorage.getItem('mlang')||JSON.parse(localStorage.getItem('mq1')||'{}').lang||(/^mr/i.test(navigator.language)?'mr':'en')}catch{}
+if(lang!=='mr')lang='en';
+const T=s=>lang==='mr'?MR[s]??s:s;
+const TEXTS=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.data.replace(/\s+/g,' ').trim();if(t&&!n.parentElement.closest('script,svg,.lang,p[lang=en],[data-own]'))TEXTS.push([n,t,/^\s/.test(n.data)?' ':'',/\s$/.test(n.data)?' ':''])}}
+const texts=()=>{document.documentElement.lang=lang;for(const[n,t,a,b]of TEXTS)n.data=a+T(t)+b;for(const l of['en','mr'])document.getElementById('l-'+l).setAttribute('aria-pressed',l===lang)};
+for(const l of['en','mr'])document.getElementById('l-'+l).onclick=()=>{lang=l;try{localStorage.setItem('mlang',l)}catch{}texts()};
+texts();
+}</script></body></html>
